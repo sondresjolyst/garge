@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/garge-operator
   pullPolicy: IfNotPresent
-  tag: "v1.12.6@sha256:9c6cc650b0b3749f6469b560dc781b50c009ccb1043008dc1b9d82435c51d987"
+  tag: "v1.12.7@sha256:050128c407fba12565be980c5e1d6a9ab65d3b1d7103d2cd388b8d9d8ad7737a"
 
 imagePullSecrets: []
 nameOverride: ""
