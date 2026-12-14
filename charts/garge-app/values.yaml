@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/garge-app
   pullPolicy: IfNotPresent
-  tag: "v1.28.3@sha256:e9104cdd78c3c616d1423cc1d3108269d21b514feabe4e54fd76fe376f5181a2"
+  tag: "v1.28.4@sha256:6c1fd238c8c285bc978797b3514d3bb33ca27e9ebfe43011f4afc3af4b1d65fc"
 
 imagePullSecrets: []
 nameOverride: ""
