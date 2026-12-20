@@ -4,19 +4,13 @@
     "github>sondresjolyst/si-renovate-config"
   ],
   "kubernetes": {
-    "managerFilePatterns": ["/^charts/[^/]+/templates/tests/[^/]+\.yaml$/"]
+    "managerFilePatterns": ["/^charts/[^/]+/templates/tests/[^/]+\\.yaml$/"]
   },
   "packageRules": [
     {
       "description": "The release workflow sets these images and their digests",
       "matchPackageNames": ["sondresjo/**"],
       "enabled": false
-    },
-    {
-      "description": "Label the Helm test pod images like the other docker images",
-      "matchManagers": ["kubernetes"],
-      "semanticCommitType": "deps",
-      "semanticCommitScope": "docker"
     }
   ]
 }
