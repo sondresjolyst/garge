@@ -8,9 +8,14 @@ on:
 permissions:
   contents: write
 
+# Two releases at once overwrite each other's index.yaml on gh-pages, so run them one after another.
+concurrency:
+  group: release-charts
+  cancel-in-progress: false
+
 jobs:
   release:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
