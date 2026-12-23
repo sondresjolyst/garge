@@ -1,0 +1,49 @@
+name: Sync firmware to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - manifest.json
+      - firmware/**
+  workflow_dispatch:
+
+permissions: {}
+
+# Shares the chart release group, so this job and chart-releaser never push to gh-pages at the same time.
+concurrency:
+  group: release-charts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge main into gh-pages
+    runs-on: ubuntu-26.04
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write # Push the merge to gh-pages.
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Merge main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          # A conflict stops the job, and gh-pages is then merged by hand.
+          git merge --no-edit origin/main
+
+      - name: Push gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push origin HEAD:gh-pages
