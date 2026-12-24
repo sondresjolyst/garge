@@ -777,6 +777,15 @@ entries:
     version: 0.1.0
   garge-app:
   - apiVersion: v2
+    created: "2026-12-24T08:26:28.989523766Z"
+    description: A Helm chart for Kubernetes
+    digest: aea5b61255afd04dee215d21a302951d9eeee85c750afe6e8c5d47d7c511cb83
+    name: garge-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/garge/releases/download/garge-app-0.1.80/garge-app-0.1.80.tgz
+    version: 0.1.80
+  - apiVersion: v2
     created: "2026-12-23T01:03:24.808520433Z"
     description: A Helm chart for Kubernetes
     digest: cb717fdcb540bc2c8d0e034c1b2883d09ed7634ae167e3c028df19576536a10a
@@ -1938,4 +1947,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/garge/releases/download/garge-operator-0.1.0/garge-operator-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T23:42:04.561743887Z"
+generated: "2026-12-24T08:26:28.990002527Z"
