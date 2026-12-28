@@ -8,7 +8,7 @@ strategy:
 image:
   repository: sondresjo/garge-api
   pullPolicy: IfNotPresent
-  tag: "v2.27.0@sha256:58f3fa843fc2e0dbe2198ee0b48c4f57742f5e76931577696328fc2a596a90f6"
+  tag: "v2.28.0@sha256:3fc3c8771b351447ef53a29452dbefb4fe2c1cdec01ff79817b5a717a6608508"
 
 imagePullSecrets: []
 nameOverride: ""
