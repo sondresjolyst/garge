@@ -80,6 +80,7 @@ ingress:
   traefik:
     # Path prefixes that answer 403 from outside, matched without regard to case. "/health" also covers "/healthz".
     # Needs an ingress.tls entry with a secret, and the Traefik CRDs.
+    # Renders nothing when ingress is disabled.
     denyPaths: []
 
 resources: {}

@@ -20,8 +20,10 @@
 {{- if or (eq $host "") (contains "*" $host) (contains "`" $host) }}
 {{- fail (printf "ingress.traefik.redirectFrom[%d].host must be a non-empty string without * or a backtick" $index) }}
 {{- end }}
-{{- if eq $host $target }}
-{{- fail (printf "ingress.traefik.redirectFrom[%d].host is the first ingress host, so it would redirect to itself" $index) }}
+{{- range $.Values.ingress.hosts }}
+{{- if eq (lower $host) (lower (toString .host)) }}
+{{- fail (printf "ingress.traefik.redirectFrom[%d].host is already an ingress host" $index) }}
+{{- end }}
 {{- end }}
 {{- if not $item.tlsSecretName }}
 {{- fail (printf "ingress.traefik.redirectFrom[%d] needs tlsSecretName" $index) }}

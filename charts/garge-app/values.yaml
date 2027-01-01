@@ -71,6 +71,7 @@ ingress:
   traefik:
     # Hosts that redirect permanently to the first host above, keeping the path. Needs the Traefik CRDs.
     # Each item needs a TLS secret that is in the release namespace.
+    # Renders nothing when ingress is disabled.
     redirectFrom: []
     # - host: example.com
     #   tlsSecretName: example-tls
