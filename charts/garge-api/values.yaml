@@ -75,7 +75,11 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
+  # A tls entry without hosts covers every host above.
   tls: []
+  traefik:
+    # Paths that answer 403 from outside, such as ["/health"]. Needs the Traefik CRDs.
+    denyPaths: []
 
 resources: {}
 
@@ -84,6 +88,12 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+# Each key becomes an env entry with the same name, read from that key in the secret. These come before the env entries.
+secretEnv: []
+# - secretName: my-secrets
+#   keys:
+#     - MY_KEY
 
 env: []
 

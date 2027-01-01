@@ -1,0 +1,49 @@
+{{- $redirectFrom := .Values.ingress.traefik.redirectFrom -}}
+{{- if and .Values.ingress.enabled $redirectFrom -}}
+{{- $fullName := include "garge-app.fullname" . -}}
+{{- if not .Values.ingress.hosts }}
+{{- fail "ingress.traefik.redirectFrom needs at least one entry in ingress.hosts" }}
+{{- end }}
+{{- $target := (first .Values.ingress.hosts).host -}}
+{{- range $index, $item := $redirectFrom }}
+{{- if not $item.host }}
+{{- fail (printf "ingress.traefik.redirectFrom item %d has no host" $index) }}
+{{- end }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $fullName }}-redirect-{{ $index }}
+  labels:
+    {{- include "garge-app.labels" $ | nindent 4 }}
+spec:
+  redirectRegex:
+    regex: "^https?://[^/]+/(.*)"
+    replacement: {{ printf "https://%s/${1}" $target | quote }}
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ $fullName }}-redirect-{{ $index }}
+  labels:
+    {{- include "garge-app.labels" $ | nindent 4 }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: {{ printf "Host(`%s`)" $item.host | quote }}
+      middlewares:
+        - name: {{ $fullName }}-redirect-{{ $index }}
+      services:
+        - name: noop@internal
+          kind: TraefikService
+  {{- if $item.tlsSecretName }}
+  tls:
+    secretName: {{ $item.tlsSecretName }}
+  {{- else }}
+  tls: {}
+  {{- end }}
+{{- end }}
+{{- end }}

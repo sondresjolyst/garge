@@ -58,6 +58,19 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           env:
+            {{- range .Values.secretEnv }}
+            {{- if and .keys (not .secretName) }}
+            {{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
+            {{- end }}
+            {{- $secretName := .secretName }}
+            {{- range .keys }}
+            - name: {{ . }}
+              valueFrom:
+                secretKeyRef:
+                  key: {{ . }}
+                  name: {{ $secretName }}
+            {{- end }}
+            {{- end }}
             {{- range .Values.env }}
             - name: {{ .name }}
               {{- if .secretKeyRef }}
