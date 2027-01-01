@@ -70,9 +70,10 @@ ingress:
   tls: []
   traefik:
     # Hosts that redirect permanently to the first host above, keeping the path. Needs the Traefik CRDs.
+    # Each item needs a TLS secret that is in the release namespace.
     redirectFrom: []
-    # - host: garge.no
-    #   tlsSecretName: garge-wildcard-tls-cert
+    # - host: example.com
+    #   tlsSecretName: example-tls
 
 resources: {}
 

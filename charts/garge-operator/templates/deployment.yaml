@@ -48,11 +48,11 @@ spec:
             {{- end }}
             {{- $secretName := .secretName }}
             {{- range .keys }}
-            - name: {{ . }}
+            - name: {{ . | quote }}
               valueFrom:
                 secretKeyRef:
-                  key: {{ . }}
-                  name: {{ $secretName }}
+                  key: {{ . | quote }}
+                  name: {{ $secretName | quote }}
             {{- end }}
             {{- end }}
             {{- range .Values.env }}

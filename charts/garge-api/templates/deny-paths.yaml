@@ -1,16 +1,37 @@
-{{- $denyPaths := .Values.ingress.traefik.denyPaths -}}
+{{- $traefik := .Values.ingress.traefik | default dict -}}
+{{- $denyPaths := $traefik.denyPaths -}}
 {{- if and .Values.ingress.enabled $denyPaths -}}
 {{- $fullName := include "garge-api.fullname" . -}}
 {{- $hosts := list -}}
-{{- range .Values.ingress.hosts }}
-{{- $hosts = append $hosts (printf "Host(`%s`)" .host) }}
+{{- range $index, $item := .Values.ingress.hosts }}
+{{- $host := $item.host }}
+{{- if not (kindIs "string" $host) }}
+{{- fail (printf "ingress.hosts[%d].host must be a non-empty string without * or a backtick" $index) }}
+{{- end }}
+{{- if or (eq $host "") (contains "*" $host) (contains "`" $host) }}
+{{- fail (printf "ingress.hosts[%d].host must be a non-empty string without * or a backtick" $index) }}
+{{- end }}
+{{- $hosts = append $hosts (printf "Host(`%s`)" $host) }}
 {{- end }}
 {{- if not $hosts }}
 {{- fail "ingress.traefik.denyPaths needs at least one entry in ingress.hosts" }}
 {{- end }}
 {{- $paths := list -}}
-{{- range $denyPaths }}
-{{- $paths = append $paths (printf "PathPrefix(`%s`)" .) }}
+{{- range $index, $path := $denyPaths }}
+{{- if not (kindIs "string" $path) }}
+{{- fail (printf "ingress.traefik.denyPaths[%d] must be a string that starts with / and has no backtick" $index) }}
+{{- end }}
+{{- if or (not (hasPrefix "/" $path)) (contains "`" $path) }}
+{{- fail (printf "ingress.traefik.denyPaths[%d] must be a string that starts with / and has no backtick" $index) }}
+{{- end }}
+{{- $paths = append $paths (printf "PathRegexp(`(?i)^%s`)" (regexQuoteMeta $path)) }}
+{{- end }}
+{{- $tls := dict -}}
+{{- if .Values.ingress.tls }}
+{{- $tls = first .Values.ingress.tls | default dict }}
+{{- end }}
+{{- if not $tls.secretName }}
+{{- fail "ingress.traefik.denyPaths needs ingress.tls[0].secretName" }}
 {{- end }}
 {{- $hostMatch := join " || " $hosts -}}
 {{- if gt (len $hosts) 1 }}
@@ -27,7 +48,7 @@ metadata:
   labels:
     {{- include "garge-api.labels" . | nindent 4 }}
 spec:
-  # No request from outside has the source address 127.0.0.1, so this allow list denies everyone.
+  # No outside request comes from 127.0.0.1, so this allow list denies everyone.
   ipAllowList:
     sourceRange:
       - 127.0.0.1/32
@@ -51,10 +72,6 @@ spec:
       services:
         - name: {{ $fullName }}
           port: {{ .Values.service.port }}
-  {{- with (first .Values.ingress.tls) }}
   tls:
-    secretName: {{ .secretName }}
-  {{- else }}
-  tls: {}
-  {{- end }}
+    secretName: {{ $tls.secretName | quote }}
 {{- end }}

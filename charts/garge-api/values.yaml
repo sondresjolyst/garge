@@ -78,7 +78,8 @@ ingress:
   # A tls entry without hosts covers every host above.
   tls: []
   traefik:
-    # Paths that answer 403 from outside, such as ["/health"]. Needs the Traefik CRDs.
+    # Path prefixes that answer 403 from outside, matched without regard to case. "/health" also covers "/healthz".
+    # Needs an ingress.tls entry with a secret, and the Traefik CRDs.
     denyPaths: []
 
 resources: {}
