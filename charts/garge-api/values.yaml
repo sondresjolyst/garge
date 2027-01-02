@@ -20,7 +20,7 @@ terminationGracePeriodSeconds: 75
 image:
   repository: sondresjo/garge-api
   pullPolicy: IfNotPresent
-  tag: "v2.29.3@sha256:d78f03cc44642e66c274045699065871d5bd142162f60a43d294d8175c42a79a"
+  tag: "v2.29.4@sha256:9aed4905c712fc1465f06c525995621b922c58bb8e5bbd85cde1692611689b27"
 
 imagePullSecrets: []
 nameOverride: ""
